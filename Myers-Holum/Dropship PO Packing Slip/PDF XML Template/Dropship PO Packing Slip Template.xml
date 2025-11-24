@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+	<#if .locale == "zh_CN">
+		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
+	<#elseif .locale == "zh_TW">
+		<link name="NotoSansCJKtc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKtc_Regular}" src-bold="${nsfont.NotoSansCJKtc_Bold}" bytes="2" />
+	<#elseif .locale == "ja_JP">
+		<link name="NotoSansCJKjp" type="font" subtype="opentype" src="${nsfont.NotoSansCJKjp_Regular}" src-bold="${nsfont.NotoSansCJKjp_Bold}" bytes="2" />
+	<#elseif .locale == "ko_KR">
+		<link name="NotoSansCJKkr" type="font" subtype="opentype" src="${nsfont.NotoSansCJKkr_Regular}" src-bold="${nsfont.NotoSansCJKkr_Bold}" bytes="2" />
+	<#elseif .locale == "th_TH">
+		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+	</#if>
+    <macrolist>
+        <macro id="nlheader">
+            
+<table style="width: 100%; font-size: 10pt;"><tr>
+<td style="padding: 0;"><#if companyInformation.logoUrl?length != 0> <@filecabinet nstype="image" style="float: left; margin: 7px;" src="${companyInformation.logoUrl}" /> </#if></td>
+<td style="padding: 0; width: 300pt;" align="right"><span style="font-size: 14pt;">Packing Slip</span></td>
+</tr>
+<tr>
+<td align="right"><barcode codetype="code128" showtext="true" value="${header_data_so.otherrefnum}"/></td>
+<td>
+<table style="width: 100%;"><tr>
+<th>PO #</th>
+<th>Order Date</th>
+<th>Order #</th>
+</tr>
+<tr>
+<td>${header_data_so.otherrefnum}</td>
+<td>${header_data_so.trandate}</td>
+<td>${header_data_so.tranid}</td>
+</tr>
+<tr>
+<th>Taken By</th>
+<th>Customer #</th>
+<th>Page #</th>
+</tr>
+<tr>
+<td><!-- ${record.createdby} --></td>
+<td>${header_data_so.entity}</td>
+<td><pagenumber/></td>
+</tr></table>
+</td>
+</tr></table>
+
+        </macro>
+        <macro id="nlfooter">
+            
+<table class="footer"><tr>
+<td>&nbsp;</td>
+</tr></table>
+
+        </macro>
+    </macrolist>
+    <style>
+		* {
+		<#if .locale == "zh_CN">
+			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+		<#elseif .locale == "zh_TW">
+			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+		<#elseif .locale == "ja_JP">
+			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+		<#elseif .locale == "ko_KR">
+			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+		<#elseif .locale == "th_TH">
+			font-family: NotoSans, NotoSansThai, sans-serif;
+		<#else>
+			font-family: NotoSans, sans-serif;
+		</#if>
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0;
+            font-size: 10pt;
+        }
+        table.footer td {
+            padding: 0;
+            font-size: 8pt;
+        }
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+        table.body td {
+            padding-top: 2px;
+        }
+        td.addressheader {
+            font-size: 8pt;
+            font-weight: bold;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+        td.address {
+            padding-top: 0;
+        }
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        div.returnform {
+            width: 100%;
+            /* To ensure minimal height of return form */
+            height: 200pt;
+            page-break-inside: avoid;
+            page-break-after: avoid;
+        }
+        hr {
+            border-top: 1px dashed #d3d3d3;
+            width: 100%;
+            color: #ffffff;
+            background-color: #ffffff;
+            height: 1px;
+        }
+    </style>
+</head>
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <table style="width: 100%; margin-top: 30px; padding-top: 100px;"><tr>
+<th style="font-size: 8pt; padding: 6px 0 2px;" colspan="3">Bill To</th>
+<th style="font-size: 8pt; padding: 6px 0 2px;" colspan="3">Ship To</th>
+<th style="font-size: 8pt; padding: 6px 0 2px; margin-left: 10pt;" colspan="3">Correspondence To</th>
+</tr>
+<tr>
+<td style="padding: 0;" colspan="3">${header_data_so.billaddress}</td>
+<td style="padding: 0;" colspan="3">${header_data_so.shipaddress}</td>
+
+</tr></table>
+<table style="width: 100%; margin-top: 10px; height: 113.806px;"><tr style="height: 14.9306px;">
+<th style="height: 14.9306px; width: 99.9864%;" colspan="4">Instructions</th>
+</tr>
+<tr style="height: 16.7917px;">
+<td style="height: 16.7917px; width: 100%;" colspan="4">${header_data_so.custbody_asp_instructions}</td>
+</tr>
+<tr style="height: 14.9306px;">
+<th style="height: 14.9306px; width: 25%;">Ship Point</th>
+<th style="height: 14.9306px; width: 25%;">Via</th>
+<th style="height: 14.9306px; width: 25%;">Requested</th>
+<th style="height: 14.9306px; width: 25%;">Picked</th>
+</tr>
+<tr style="height: 33.5833px;">
+<td style="padding-top: 2px; height: 33.5833px; width: 25%;">${header_data_so.custbody_asp_ship_point}</td>
+<td style="padding-top: 2px; height: 33.5833px; width: 25%;">${header_data_so.shipmethod}</td>
+<td style="padding-top: 2px; height: 33.5833px; width: 25%;">${header_data_so.custbody_asp_customer_required_date}</td>
+<td style="height: 33.5833px; width: 25%;">${header_data_so.trandate}</td>
+</tr></table>
+<#assign x = 0>
+<table style="width: 100%; height: 31.7223px;"><tr style="height: 14.9306px;">
+<th style="width: 100%; height: 14.9306px;">Notes</th>
+<td style="padding-top: 2px; height: 14.9306px;">&nbsp;</td>
+</tr>
+<tr style="height: 16.7917px;">
+<td style="width: 100%; height: 16.7917px;">${header_data_so.custbody_notes}</td>
+<td style="padding-top: 2px; height: 16.7917px;">&nbsp;</td>
+</tr></table>
+
+
+<#assign po_lines = line_data.po_lines>
+<table class="itemtable" style="width: 100%; margin-top: 10px;">
+<thead>
+<tr>
+<th style="width: 10.06%;">Line</th>
+<th style="width: 29.9632%;" colspan="3">Product and Description</th>
+<th style="width: 10.06%;">Order&nbsp; &nbsp; &nbsp; Quantity</th>
+<th style="width: 10.06%;">Backorder Quantity</th>
+<th style="width: 10.06%;">Ship&nbsp; &nbsp; &nbsp; &nbsp; Quantity</th>
+<th style="width: 10.06%;">Qty UM</th>
+<th style="width: 10.06%;">Received</th>
+<th style="width: 10.06%;">Qty</th>
+</tr>
+</thead>
+
+<#list po_lines as tranline><tr>
+
+<td style="width: 10.06%;">${tranline.custcol_linenumber}</td>
+<td style="width: 29.9632%;" colspan="3"><span class="itemname">${tranline.item}</span><br />${tranline.description} <br />Customer Prod: ${tranline.custcol_scm_customerpartnumber} <br /><barcode codetype="code128" showtext="true"  height="40" width="100" value="${tranline.custcol_scm_customerpartnumber}"/></td>
+<td style="width: 10.06%;">${tranline.quantityordered}</td>
+<td style="width: 10.06%;">${tranline.quantityremaining}</td>
+<td style="width: 10.06%;">${tranline.quantity}</td>
+<td style="width: 10.06%;">${tranline.units}</td>
+<td style="width: 10.06%;">&nbsp;</td>
+<td style="width: 10.06%;">&nbsp;</td>
+<#assign x = x + 1></tr>
+</#list></table>
+<table style="break-inside: avoid; width: 100%; margin-top: 10px; height: 16.7917px;"><tr style="height: 16.7917px;">
+<td style="height: 16.7917px;"><!-- ${record.custbody_mhi_lines_if} --></td>
+<td style="height: 16.7917px;">Lines Total</td>
+</tr></table>
+</body>
+</pdf>
